@@ -466,7 +466,7 @@ function home(){const x=t();const pi=['court','check','pen'];return `
 <section class="hero"><div class="wrap hero-grid">
  <div><h1><span class="eyebrow" style="color:var(--gold-2)">${x.heroEye}</span><span class="h1-main">${x.heroH}</span></h1><div class="deva"${LANG==='en'?' lang="hi"':''}>${x.heroTag}</div>
  <p class="lead">${x.heroLead}</p>
- <div class="hero-ctas"><a class="btn btn-gold" href="#chambers">${x.nav.book}</a><a class="btn btn-line" href="#practice">${x.heroB2}</a></div></div>
+ <div class="hero-ctas"><a class="btn btn-line" href="#practice">${x.heroB2}</a></div></div>
  <div class="facade">${FACADE}</div>
 </div></section>
 <div class="trust"><div class="wrap"><div class="trust-in">${x.trust.map((v,i)=>`<div>${icon(['court','scale','map','book'][i])}<div><b>${v[0]}</b><span>${v[1]}</span></div></div>`).join('')}</div></div></div>
