@@ -25,6 +25,7 @@
       [T('The FIR or complaint is false / baseless','FIR या परिवाद झूठा / बेबुनियाद है'),'fir-quashing-section-528-bnss-patna-high-court'],
       [T('498A case, and we have settled','498A का मामला, समझौता हो गया है'),'498a-compromise-quashing-patna-high-court'],
       [T('Police are not registering my FIR','पुलिस मेरी FIR दर्ज नहीं कर रही'),'police-not-registering-fir-bihar'],
+      [T('Police filed final report / closed the case','पुलिस ने फ़ाइनल रिपोर्ट दी / केस बंद किया'),'final-report-closure-report-protest-petition-bihar'],
       [T('Convicted by the Sessions Court','सेशन कोर्ट से सज़ा हो गई'),'criminal-appeal-conviction-patna-high-court'],
       [T('Family member held by police without any order','परिवार के सदस्य को बिना आदेश पुलिस ने पकड़ रखा है'),'habeas-corpus-illegal-detention-patna-high-court'],
       [T('Vehicle or house seized in a liquor case','शराब केस में गाड़ी या मकान ज़ब्त'),'liquor-case-vehicle-house-seized-release-bihar'],
