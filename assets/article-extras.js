@@ -36,6 +36,23 @@
       window.open('https://wa.me/?text='+encodeURIComponent(title+'\n'+url),'_blank','noopener');
     });
   }
+  // 4) Ask on WhatsApp with the article pre-filled (factual, no solicitation)
+  if(!art.querySelector('.artc-ask')){
+    const h1=document.querySelector('h1'),title=(h1?h1.textContent:document.title).trim(),url=location.origin+location.pathname;
+    const msg=hi?`नमस्ते, मैंने आपका लेख "${title}" पढ़ा (${url})। मेरा सवाल है: `:`Hello, I read your guide "${title}" (${url}). My question is: `;
+    const ask=document.createElement('aside');ask.className='artc-ask';
+    ask.innerHTML=hi?`<b>इस विषय पर सवाल है?</b><p>चौधरी लॉ चैम्बर्स पटना उच्च न्यायालय और बिहार के न्यायालयों में ऐसे मामले देखता है। आप अपना सवाल WhatsApp पर भेज सकते हैं; लेख का नाम संदेश में पहले से जुड़ा रहेगा।</p>`
+      :`<b>Have a question on this topic?</b><p>Choudhary Law Chambers handles such matters before the Patna High Court and the courts of Bihar. You can send your question on WhatsApp; the guide's name is already added to the message.</p>`;
+    const a=document.createElement('a');a.className='artc-ask-btn';a.href='https://wa.me/916204166690?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';
+    a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>'+(hi?'WhatsApp पर सवाल भेजें':'Ask on WhatsApp');
+    a.addEventListener('click',()=>{try{window.gtag&&window.gtag('event','whatsapp_question',{article:location.pathname});}catch(_){}});
+    ask.appendChild(a);
+    const st=document.createElement('style');
+    st.textContent='.artc-ask{margin:28px 0;padding:18px 18px 16px;border:1px solid #cfe5d8;border-left:5px solid #1f6b4a;border-radius:14px;background:#f3faf6}.artc-ask b{display:block;font:700 18px/1.3 var(--sans);color:var(--title);margin-bottom:6px}.artc-ask p{margin:0 0 12px;font-size:15px;color:var(--muted)}.artc-ask-btn{display:inline-flex;align-items:center;gap:8px;background:#1f6b4a;color:#fff!important;text-decoration:none!important;font:700 15px var(--sans);padding:11px 18px;border-radius:10px;min-height:44px;box-sizing:border-box}.artc-ask-btn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}.artc-ask-btn:hover{background:#185a3d}@media print{.artc-ask{display:none}}';
+    document.head.appendChild(st);
+    const anchor=art.querySelector('.artc-disc')||art.querySelector('p.artc-rel');
+    art.insertBefore(ask,anchor||null);
+  }
   // 3) Read next: up to 3 guides from the same topic group on the Insights page
   (async()=>{
     try{
