@@ -54,6 +54,7 @@
       [T('Divorce','तलाक'),'mutual-consent-vs-contested-divorce-india'],
       [T('Gave property to son, now neglected (senior citizen)','बेटे को संपत्ति दी, अब देखभाल नहीं (वरिष्ठ नागरिक)'),'senior-citizen-gift-deed-cancel-children-eviction-bihar'],
       [T('Maintenance (monthly support) for wife, children or parents','पत्नी, बच्चों या माता-पिता का भरण-पोषण'),'maintenance-wife-children-parents-section-144-bnss']]}],
+    [T('My business is not getting paid (MSME)','मेरे व्यवसाय का भुगतान अटका है (MSME)'),'msme-delayed-payment-samadhaan-facilitation-council-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
