@@ -59,6 +59,7 @@
     [T('Divide family land / daughter\'s share','पारिवारिक ज़मीन का बँटवारा / बेटी का हिस्सा'),'ancestral-land-partition-batwara-daughter-share-bihar'],
     [T('Customer not paying my business dues','ग्राहक व्यापार का बकाया नहीं दे रहा'),'business-dues-recovery-commercial-court-mediation-bihar'],
     [T('Someone occupied my land','किसी ने मेरी ज़मीन पर कब्ज़ा कर लिया'),'land-illegal-occupation-kabza-remedy-bihar'],
+    [T('Land taken for highway / project: low compensation','हाईवे / परियोजना में ज़मीन गई: कम मुआवज़ा'),'land-acquisition-compensation-highway-solatium-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
