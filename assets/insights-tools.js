@@ -60,6 +60,8 @@
     [T('Customer not paying my business dues','ग्राहक व्यापार का बकाया नहीं दे रहा'),'business-dues-recovery-commercial-court-mediation-bihar'],
     [T('Someone occupied my land','किसी ने मेरी ज़मीन पर कब्ज़ा कर लिया'),'land-illegal-occupation-kabza-remedy-bihar'],
     [T('Land taken for highway / project: low compensation','हाईवे / परियोजना में ज़मीन गई: कम मुआवज़ा'),'land-acquisition-compensation-highway-solatium-bihar'],
+    [T('Tenant not vacating my house or shop','किरायेदार मकान या दुकान खाली नहीं कर रहा'),'tenant-eviction-landlord-bihar-rent-control-act'],
+    [T('Seller took advance and backed out','विक्रेता बयाना लेकर मुकर गया'),'agreement-for-sale-seller-backs-out-specific-performance-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
