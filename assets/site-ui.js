@@ -50,3 +50,22 @@
     h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 })();
+
+/* Areas of Engagement: accordion on phones (first group open). */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+  document.querySelectorAll('.groups').forEach(function (g) {
+    var items = Array.prototype.filter.call(g.children, function (d) { return d.querySelector(':scope>h3') && d.querySelector(':scope>ul'); });
+    if (items.length < 3) return;
+    g.classList.add('acc');
+    items.forEach(function (d, i) {
+      var h = d.querySelector(':scope>h3');
+      h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+      if (i === 0) d.classList.add('open');
+      h.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
+      function t() { var o = d.classList.toggle('open'); h.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      h.addEventListener('click', t);
+      h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  });
+})();
