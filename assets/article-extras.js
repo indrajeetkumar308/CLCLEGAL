@@ -53,20 +53,32 @@
     const anchor=art.querySelector('.artc-disc')||art.querySelector('p.artc-rel');
     art.insertBefore(ask,anchor||null);
   }
-  // 3) Read next: up to 3 guides from the same topic group on the Insights page
+  // 3) Related guides: ONE block = the article's own related links + up to 3 guides from the same topic group
   (async()=>{
     try{
-      const base=hi?'/hi/insights/':'/insights/',me=location.pathname.replace(/index\.html$/,'');
-      const html=await (await fetch(base,{credentials:'same-origin'})).text();
-      const doc=new DOMParser().parseFromString(html,'text/html');
-      const mine=[...doc.querySelectorAll('a.artcard')].find(a=>a.getAttribute('href')===me);
-      const grp=mine&&mine.closest('section');if(!grp)return;
-      const picks=[...grp.querySelectorAll('a.artcard')].filter(a=>a.getAttribute('href')!==me).slice(0,3);
-      if(!picks.length||art.querySelector('.artc-next'))return;
-      const box=document.createElement('nav');box.className='artc-next';box.setAttribute('aria-label',hi?'आगे पढ़ें':'Read next');
-      box.innerHTML=`<h2>${hi?'आगे पढ़ें':'Read next'}</h2><div class="artc-next-g">`+picks.map(a=>{const h=a.querySelector('h3'),p=a.querySelector('p');const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return `<a class="artcard" href="${e(a.getAttribute('href'))}"><h3>${e(h?h.textContent.trim():'')}</h3><p>${e(p?p.textContent.trim():'')}</p></a>`}).join('')+'</div>';
-      const share=art.querySelector('.artc-share'),disc=art.querySelector('.artc-disc');
-      art.insertBefore(box,disc||null);
+      if(art.querySelector('.artc-related'))return;
+      const relP=[...art.querySelectorAll('p.artc-rel')].find(p=>{const b=p.querySelector('b');return b&&/^(Related|संबंधित)/.test(b.textContent.trim())});
+      const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const me=location.pathname.replace(/index\.html$/,'');
+      const items=[],seen=new Set([me]);
+      const add=(h,t)=>{if(!h||seen.has(h)||!t)return;seen.add(h);items.push([h,t])};
+      if(relP)relP.querySelectorAll('a[href^="/"]').forEach(a=>add(a.getAttribute('href'),a.textContent.trim()));
+      if(items.length<3)try{
+        const base=hi?'/hi/insights/':'/insights/';
+        const html=await (await fetch(base,{credentials:'same-origin'})).text();
+        const doc=new DOMParser().parseFromString(html,'text/html');
+        const mine=[...doc.querySelectorAll('a.artcard')].find(a=>a.getAttribute('href')===me);
+        const grp=mine&&mine.closest('section');
+        if(grp)[...grp.querySelectorAll('a.artcard')].filter(a=>a.getAttribute('href')!==me).slice(0,4-items.length).forEach(a=>{const h=a.querySelector('h3');add(a.getAttribute('href'),h?h.textContent.trim():'')});
+      }catch(_){}
+      if(!items.length)return;
+      const box=document.createElement('nav');box.className='artc-related';box.setAttribute('aria-label',hi?'संबंधित गाइड':'Related guides');
+      box.innerHTML=`<h2>${hi?'संबंधित गाइड':'Related guides'}</h2>`+items.slice(0,6).map(([h,t])=>`<a href="${e(h)}">${e(t)}</a>`).join('');
+      const st=document.createElement('style');
+      st.textContent='.artc-related{margin:28px 0 18px}.artc-related h2{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.artc-related a{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:#fff;color:var(--title)!important;text-decoration:none!important;font:650 15px/1.35 var(--sans)}.artc-related a::after{content:"›";margin-left:auto;color:var(--gold);font-size:22px;line-height:1}.artc-related a:hover{border-color:var(--gold)}';
+      document.head.appendChild(st);
+      if(relP){relP.replaceWith(box)}else{art.insertBefore(box,art.querySelector('.artc-disc')||null)}
+      const old=art.querySelector('.artc-next');if(old)old.remove();
     }catch(_){}
   })();
 })();

@@ -891,3 +891,6 @@ section:has(>a.artcard)>a.artcard.clc-more-hidden{display:none!important}
 .rem .panel p{font-size:14px;margin:0}
 .rem .fit{margin-top:10px!important;padding-top:10px!important;font-size:13px}
 }
+
+/* related guides: single block */
+section:has(>a.artcard)>p.rel-more{order:99;margin:6px 2px 0;font-size:14px;color:var(--muted)}section:has(>a.artcard)>p.rel-more a{color:var(--gold);font-weight:650}
