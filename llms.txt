@@ -4,12 +4,14 @@
 
 ## Key pages
 - [Home](https://clclegal.in/): about the chambers, practice areas, contact
+- [About the chambers](https://clclegal.in/about/): who we are and how the chambers works
 - [Advocate profile](https://clclegal.in/advocate-pankaj-kumar-choudhary/): Pankaj Kumar Choudhary, Advocate, Patna High Court
 - [All legal guides](https://clclegal.in/insights/): articles on bail, FIR quashing, land and mutation, property, family, recovery and writs in Bihar
 - [Citizen guides](https://clclegal.in/citizen-guides/): problem-wise index of guides
 - [Government services](https://clclegal.in/government-services/): official Bihar and court websites in one place
 - [Deadline calculator](https://clclegal.in/deadline-calculator/): limitation periods for appeals, revisions, cheque bounce, RTI and more
 - [Contact](https://clclegal.in/contact/)
+- [Terms of use](https://clclegal.in/terms/)
 
 ## Practice areas
 - [Criminal defence](https://clclegal.in/criminal-defence-lawyer-patna/)

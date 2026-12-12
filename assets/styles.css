@@ -894,3 +894,19 @@ section:has(>a.artcard)>a.artcard.clc-more-hidden{display:none!important}
 
 /* related guides: single block */
 section:has(>a.artcard)>p.rel-more{order:99;margin:6px 2px 0;font-size:14px;color:var(--muted)}section:has(>a.artcard)>p.rel-more a{color:var(--gold);font-weight:650}
+
+/* homepage quick answers */
+.qa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.qa-item{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px}
+.qa-item h3{margin:0 0 8px;font:700 17px/1.35 var(--sans);color:var(--title)}
+.qa-item p{margin:0 0 10px;font-size:15px;line-height:1.65;color:var(--muted)}
+.qa-item a{font:700 13px var(--sans);color:var(--gold)}
+.qa-how,.qa-table{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px 22px}
+.qa-how h3,.qa-table h3{margin:0 0 12px;font:700 18px/1.35 var(--sans);color:var(--title)}
+.qa-how ol{margin:0 0 10px;padding-left:22px}.qa-how li{margin:0 0 8px;line-height:1.6;color:var(--muted)}
+.qa-table table{width:100%;border-collapse:collapse;font-size:14.5px}
+.qa-table th{text-align:left;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:8px 10px;border-bottom:2px solid #efe5cf}
+.qa-table td{padding:10px;border-bottom:1px solid #f0ebe0;color:var(--title);vertical-align:top;line-height:1.5}
+.qa-table .note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.facade img{width:100%;height:auto;display:block}
+@media(max-width:760px){.qa-grid{grid-template-columns:1fr}.qa-table table,.qa-table tbody,.qa-table tr,.qa-table td{display:block}.qa-table thead{display:none}.qa-table tr{padding:10px 0;border-bottom:1px solid #f0ebe0}.qa-table td{border:0;padding:2px 0}.qa-table td:first-child{font-weight:700}.qa-table td+td::before{content:attr(data-l) ": ";color:var(--gold);font-weight:700;font-size:12px}}
