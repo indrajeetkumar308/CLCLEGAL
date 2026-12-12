@@ -910,3 +910,6 @@ section:has(>a.artcard)>p.rel-more{order:99;margin:6px 2px 0;font-size:14px;colo
 .qa-table .note{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .facade img{width:100%;height:auto;display:block}
 @media(max-width:760px){.qa-grid{grid-template-columns:1fr}.qa-table table,.qa-table tbody,.qa-table tr,.qa-table td{display:block}.qa-table thead{display:none}.qa-table tr{padding:10px 0;border-bottom:1px solid #f0ebe0}.qa-table td{border:0;padding:2px 0}.qa-table td:first-child{font-weight:700}.qa-table td+td::before{content:attr(data-l) ": ";color:var(--gold);font-weight:700;font-size:12px}}
+
+/* FAQ questions as headings */
+summary>h3.faq-q{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit;line-height:inherit}
