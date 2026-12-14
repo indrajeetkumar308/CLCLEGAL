@@ -64,6 +64,7 @@
     [T('Seller took advance and backed out','विक्रेता बयाना लेकर मुकर गया'),'agreement-for-sale-seller-backs-out-specific-performance-bihar'],
     [T('A cheque given to me bounced','मुझे दिया गया चेक बाउंस हो गया'),'cheque-bounce-case-file-section-138-steps-bihar'],
     [T('Builder delaying my flat (RERA)','बिल्डर फ़्लैट देने में देर कर रहा (RERA)'),'flat-possession-delay-rera-bihar-refund-complaint'],
+    [T('Property dispute: which case to file','संपत्ति विवाद: कौन-सा केस करें'),'property-dispute-bihar-which-case-court-time-limit'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
