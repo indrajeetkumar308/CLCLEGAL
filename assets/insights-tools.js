@@ -66,6 +66,7 @@
     [T('Builder delaying my flat (RERA)','बिल्डर फ़्लैट देने में देर कर रहा (RERA)'),'flat-possession-delay-rera-bihar-refund-complaint'],
     [T('Property dispute: which case to file','संपत्ति विवाद: कौन-सा केस करें'),'property-dispute-bihar-which-case-court-time-limit'],
     [T('Stop a wrong dakhil-kharij on my land','मेरी ज़मीन पर गलत दाखिल-खारिज रोकना'),'dakhil-kharij-objection-wrong-mutation-bihar'],
+    [T('Dakhil-kharij after a death in the family','परिवार में मृत्यु के बाद दाखिल-खारिज'),'dakhil-kharij-after-death-inheritance-heirs-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
