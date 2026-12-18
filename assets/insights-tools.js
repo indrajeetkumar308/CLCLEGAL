@@ -68,6 +68,7 @@
     [T('Stop a wrong dakhil-kharij on my land','मेरी ज़मीन पर गलत दाखिल-खारिज रोकना'),'dakhil-kharij-objection-wrong-mutation-bihar'],
     [T('Dakhil-kharij after a death in the family','परिवार में मृत्यु के बाद दाखिल-खारिज'),'dakhil-kharij-after-death-inheritance-heirs-bihar'],
     [T('Someone made a fake sale deed of my land','किसी ने मेरी ज़मीन का फ़र्ज़ी विक्रय-पत्र बना दिया'),'forged-sale-deed-cancel-declaration-suit-bihar'],
+    [T('Facing violence at home (DV Act)','घर में हिंसा झेल रही हूँ (DV अधिनियम)'),'domestic-violence-case-dv-act-protection-residence-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
