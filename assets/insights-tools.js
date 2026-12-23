@@ -73,6 +73,7 @@
     [T('Business agreement has an arbitration clause','व्यापार अनुबंध में मध्यस्थता खंड है'),'arbitration-clause-business-dispute-section-9-11-patna-high-court'],
     [T('Custody of my child','अपने बच्चे की कस्टडी'),'child-custody-case-guardians-wards-act-family-court-bihar'],
     [T('Contractor blacklisted or tender cancelled','ठेकेदार ब्लैकलिस्ट या टेंडर रद्द'),'contractor-blacklisting-tender-cancelled-writ-patna-high-court'],
+    [T('Received a legal notice','लीगल नोटिस मिला है'),'legal-notice-received-how-to-reply-time-limit-bihar'],
     [T('Check my case status','अपने केस का स्टेटस देखना'),'case-status-patna-high-court-district-court-bihar']]};
   const cardOf=slug=>document.querySelector(`a.artcard[href="${P}${slug}/"]`);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
