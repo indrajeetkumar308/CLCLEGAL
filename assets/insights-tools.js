@@ -31,6 +31,7 @@
       [T('Family member held by police without any order','परिवार के सदस्य को बिना आदेश पुलिस ने पकड़ रखा है'),'habeas-corpus-illegal-detention-patna-high-court'],
       [T('Vehicle or house seized in a liquor case','शराब केस में गाड़ी या मकान ज़ब्त'),'liquor-case-vehicle-house-seized-release-bihar'],
       [T('Ganja / smack / cough syrup (NDPS) case','गांजा / स्मैक / कफ सिरप (NDPS) केस'),'ndps-bail-section-37-patna-high-court'],
+      [T('Bank account frozen by cyber police','साइबर पुलिस ने बैंक खाता फ्रीज़ किया'),'bank-account-frozen-cyber-police-unfreeze-bihar'],
       [T('Online / cyber fraud','ऑनलाइन / साइबर ठगी'),'cyber-fraud-complaint-india-1930']]}],
     [T('A government job, salary or pension','सरकारी नौकरी, वेतन या पेंशन'),{q:T('What happened?','क्या हुआ?'),o:[
       [T('Parent died in government job: compassionate appointment','सरकारी नौकरी में माता-पिता की मृत्यु: अनुकंपा नियुक्ति'),'compassionate-appointment-bihar-patna-high-court'],
