@@ -19,6 +19,7 @@
     [T('A police case / FIR / complaint case','पुलिस केस / FIR / परिवाद'),{q:T('What is the situation?','स्थिति क्या है?'),o:[
       [T('Got a police notice to appear','पुलिस का हाज़िरी नोटिस मिला'),'police-notice-section-35-bnss-arrest-7-years'],
       [T('I fear arrest, not arrested yet','गिरफ्तारी का डर है, अभी गिरफ्तार नहीं'),'anticipatory-bail-patna-high-court'],
+      [T('Anticipatory bail rejected by the High Court','हाईकोर्ट से अग्रिम जमानत खारिज'),'anticipatory-bail-rejected-patna-high-court-supreme-court-slp'],
       [T('Warrant, ishtehar or kurki issued','वारंट, इश्तेहार या कुर्की जारी'),'warrant-ishtehar-kurki-proclamation-patna-high-court'],
       [T('Already arrested, bail needed','गिरफ्तार हो चुके हैं, जमानत चाहिए'),'bail-rejected-sessions-court-patna-high-court'],
       [T('Bail rejected by the High Court too','हाईकोर्ट से भी जमानत खारिज'),'bail-rejected-by-patna-high-court-what-next'],
