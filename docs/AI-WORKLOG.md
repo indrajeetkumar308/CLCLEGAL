@@ -68,6 +68,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
+| 2026-12-28 | Claude | Article approval: the run stays and looks every 2 minutes while today's article waits, because GitHub's timer was not starting it (`scripts/article-approval.mjs`, `.github/workflows/article-approval.yml`) | #185 |
 | 2026-12-28 | Claude | `scripts/article-approval.mjs`: an article is shown for approval only from 6 am India time on its own date (asked by the owner) | #184 |
 | 2026-12-28 | Claude | New article (EN + HI): private employer not paying salary, Code on Wages (/insights/salary-not-paid-private-company-bihar-code-on-wages-claim/). Insights card, Citizen Guides row, finder entry, sitemap +2. Owner to verify before merge: points listed in the PR | #179 |
 | 2026-12-28 | Claude | Daily article approval in the owner's DigitalKriya app: `scripts/article-approval.mjs`, run by `.github/workflows/article-approval.yml` (the owner adds that file himself). It publishes only the exact version the owner approved. An article shows there only if its pull request is on an `art-...` branch and its text has `<!-- publish: YYYY-MM-DD -->`; bullets under "Owner to verify before merging" are shown to the owner before he publishes. No page changed | this PR |

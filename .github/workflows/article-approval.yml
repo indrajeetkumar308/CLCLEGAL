@@ -1,4 +1,5 @@
 # Tells the DigitalKriya app which article is waiting, and publishes what the owner approved there.
+# While an article waits, the run stays and looks every 2 minutes, because GitHub's own timer can be hours late.
 # 00:30 UTC is 6:00 am in India. Runs every 10 minutes from 5:34 am to 11:24 pm India time.
 name: Article approval
 on:
@@ -6,6 +7,7 @@ on:
     - cron: "4-54/10 0-17 * * *"
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   pull-requests: write
   checks: read
@@ -15,7 +17,7 @@ concurrency: article-approval
 jobs:
   articles:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
