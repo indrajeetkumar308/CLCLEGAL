@@ -1,0 +1,25 @@
+# Tells the DigitalKriya app which article is waiting, and publishes what the owner approved there.
+# 00:30 UTC is 6:00 am in India. Runs every 10 minutes from 5:34 am to 11:24 pm India time.
+name: Article approval
+on:
+  schedule:
+    - cron: "4-54/10 0-17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  pages: write
+  id-token: write
+concurrency: article-approval
+jobs:
+  articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: node scripts/article-approval.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
