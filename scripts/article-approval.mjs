@@ -80,7 +80,8 @@ async function run() {
     else if (ok && p.state === "closed") done.push({ number: c.number, state: "closed" });
   }
   if (done.length) await app({ articles: [], done });
-  if (!fresh.length) return;
+  const left = articles.length - done.filter((d) => d.state === "published").length;
+  if (!fresh.length) return left;
   // A publish done by a workflow does not rebuild the website by itself, so it is asked for here.
   const b = await gh("/pages/builds", { method: "POST" });
   console.log(`Website update asked for: ${b.status}`);
@@ -88,8 +89,16 @@ async function run() {
     await sleep(20e3);
     for (const a of [...fresh]) if (await isLive(a.en, a.hi)) { fresh.splice(fresh.indexOf(a), 1); await app({ articles: [], done: [{ number: a.number, state: "live" }] }); console.log(`Article ${a.number} is live`); }
   }
+  return left;
 }
+// One more try after a minute, so a short break in the internet does not send a failure email. Trying again never publishes twice.
+async function runTwice() { try { return await run(); } catch (e) { console.log(`Trying again in a minute: ${e.message}`); await sleep(60e3); return run(); } }
+
 if (process.env.GITHUB_ACTIONS) {
-  // One more try after a minute, so a short break in the internet does not send a failure email. Trying again never publishes twice.
-  try { await run(); } catch (e) { console.log(`Trying again in a minute: ${e.message}`); await sleep(60e3); await run(); }
+  // GitHub's timer can be hours late. So while today's article waits, this run stays and looks every 2 minutes,
+  // hands over to a new run after 5 hours, and stops at 11 pm in India.
+  const end = Date.now() + 5 * 60 * 60e3, late = () => new Date(Date.now() + 330 * 60e3).getUTCHours() >= 23;
+  let left = await runTwice();
+  while (left > 0 && Date.now() < end && !late()) { await sleep(120e3); left = await runTwice(); }
+  if (left > 0 && !late()) console.log(`Next run asked for: ${(await gh("/actions/workflows/article-approval.yml/dispatches", { method: "POST", data: { ref: "main" } })).status}`);
 }
