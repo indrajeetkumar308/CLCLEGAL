@@ -50,11 +50,17 @@ async function waiting() {
 }
 const isLive = async (...files) => (await Promise.all(files.filter(Boolean).map((f) => fetch(`${SITE}${f.replace("index.html", "")}?check=${Date.now()}`, { method: "HEAD" }).then((r) => r.ok, () => false)))).every(Boolean);
 
+/** The date in India, where a new day starts at 6 am. */
+export const dayFrom6 = (t = Date.now()) => new Date(t - 30 * 60e3).toISOString().slice(0, 10);
+
 async function run() {
   // The run just before 6 am in India waits, so the message comes at 6.
   const now = new Date(), wait = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 30, 2) - now;
   if (wait > 0 && wait < 20 * 60e3) await sleep(wait);
-  const articles = await waiting(), todo = await app({ articles }), done = [], fresh = [];
+  // An article shows in the app only from 6 am India time on its own date. "closed" hides an earlier one there; it comes back as waiting on its day.
+  const day = dayFrom6(), all = await waiting(), articles = all.filter((a) => a.day <= day), later = all.filter((a) => a.day > day);
+  const todo = await app({ articles, done: later.map((a) => ({ number: a.number, state: "closed" })) }), done = [], fresh = [];
+  if (later.length) console.log(`${later.length} kept back until 6 am on the article's own date`);
   console.log(`${articles.length} waiting, ${todo.publish.length} to publish, ${todo.comment.length} with a change, ${todo.check.length} to look up`);
   for (const { number, text } of todo.comment) {
     const r = await gh(`/issues/${number}/comments`, { method: "POST", data: { body: `**Change requested in the DigitalKriya app**\n\n${text.replace(/@/g, "@\u200b")}` } });
