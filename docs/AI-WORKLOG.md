@@ -68,7 +68,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
-| 2026-12-28 | Claude | Added a36 wrong electricity bill / electricity theft article (EN+HI), dated 29 Dec 2026; owner to verify the points in the PR | PRNUM |
+| 2026-12-28 | Claude | Added a36 wrong electricity bill / electricity theft article (EN+HI), dated 29 Dec 2026; owner to verify the points in the PR | #183 |
 | 2026-12-28 | Claude | Daily article approval in the owner's DigitalKriya app: `scripts/article-approval.mjs`, run by `.github/workflows/article-approval.yml` (the owner adds that file himself). It publishes only the exact version the owner approved. An article shows there only if its pull request is on an `art-...` branch and its text has `<!-- publish: YYYY-MM-DD -->`; bullets under "Owner to verify before merging" are shown to the owner before he publishes. No page changed | this PR |
 | 2026-12-27 | Claude | New article (EN + HI): anticipatory bail rejected by the Patna High Court, Supreme Court SLP (/insights/anticipatory-bail-rejected-patna-high-court-supreme-court-slp/). Card on Criminal Defence and Insights, Citizen Guides row, finder entry, sitemap +2, back-links from two older bail guides. All rulings read from official Supreme Court PDFs | #180 |
 | 2026-12-26 | Claude | New article (EN + HI): motor accident claim in Bihar (/insights/motor-accident-claim-compensation-bihar-tribunal-time-limit/). Insights card, Citizen Guides row, finder entry, sitemap +2. Owner to verify before merge: points listed in the PR | #178 |
