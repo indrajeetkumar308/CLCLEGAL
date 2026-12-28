@@ -72,6 +72,7 @@
     [T('Someone made a fake sale deed of my land','किसी ने मेरी ज़मीन का फ़र्ज़ी विक्रय-पत्र बना दिया'),'forged-sale-deed-cancel-declaration-suit-bihar'],
     [T('Facing violence at home (DV Act)','घर में हिंसा झेल रही हूँ (DV अधिनियम)'),'domestic-violence-case-dv-act-protection-residence-bihar'],
     [T('Road accident: injury or death in the family','सड़क दुर्घटना: चोट या परिवार में मृत्यु'),'motor-accident-claim-compensation-bihar-tribunal-time-limit'],
+      [T('Wrong electricity bill or electricity theft case','गलत बिजली बिल या बिजली चोरी का केस'),'wrong-electricity-bill-theft-case-bihar-cgrf-section-126-135'],
       [T('Insurance claim rejected','बीमा क्लेम रिजेक्ट हो गया'),'insurance-claim-rejected-consumer-commission-bihar'],
     [T('Business agreement has an arbitration clause','व्यापार अनुबंध में मध्यस्थता खंड है'),'arbitration-clause-business-dispute-section-9-11-patna-high-court'],
     [T('Custody of my child','अपने बच्चे की कस्टडी'),'child-custody-case-guardians-wards-act-family-court-bihar'],
