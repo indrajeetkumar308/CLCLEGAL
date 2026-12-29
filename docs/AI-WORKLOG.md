@@ -68,6 +68,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
+| 2026-12-28 | Claude | Added a36 wrong electricity bill / electricity theft article (EN+HI), dated 29 Dec 2026; owner to verify the points in the PR | #183 |
 | 2026-12-28 | Claude | Article approval: the run stays and looks every 2 minutes while today's article waits, because GitHub's timer was not starting it (`scripts/article-approval.mjs`, `.github/workflows/article-approval.yml`) | #185 |
 | 2026-12-28 | Claude | `scripts/article-approval.mjs`: an article is shown for approval only from 6 am India time on its own date (asked by the owner) | #184 |
 | 2026-12-28 | Claude | New article (EN + HI): private employer not paying salary, Code on Wages (/insights/salary-not-paid-private-company-bihar-code-on-wages-claim/). Insights card, Citizen Guides row, finder entry, sitemap +2. Owner to verify before merge: points listed in the PR | #179 |
