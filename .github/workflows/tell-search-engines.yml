@@ -1,0 +1,29 @@
+# Sends new and changed pages to Bing and the other IndexNow search engines, once they are live.
+# "Article approval" publishes with GitHub's own token, which does not start push workflows, so this also runs when it finishes.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_run:
+    workflows: [Article approval]
+    types: [completed]
+  schedule:
+    - cron: "37 5 * * *" # once a day, in case one of the others was missed
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency: tell-search-engines
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - run: node scripts/tell-search-engines.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
