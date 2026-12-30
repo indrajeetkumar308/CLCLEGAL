@@ -69,6 +69,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
 | 2026-12-29 | Claude | Added a37 bail granted but surety / conditions too hard article (EN+HI), dated 30 Dec 2026; owner to verify the points in the PR | #186 |
+| 2026-12-29 | Claude | New and changed pages are sent to Bing and other IndexNow search engines by themselves once live: `scripts/tell-search-engines.mjs`, `.github/workflows/tell-search-engines.yml` and the public key file (`<key>.txt`) in the root, which must stay. It compares `sitemap.xml` with the last run, so keep `lastmod` right. Google does not use IndexNow. No page changed | this PR |
 | 2026-12-28 | Claude | Added a36 wrong electricity bill / electricity theft article (EN+HI), dated 29 Dec 2026; owner to verify the points in the PR | #183 |
 | 2026-12-28 | Claude | Article approval: the run stays and looks every 2 minutes while today's article waits, because GitHub's timer was not starting it (`scripts/article-approval.mjs`, `.github/workflows/article-approval.yml`) | #185 |
 | 2026-12-28 | Claude | `scripts/article-approval.mjs`: an article is shown for approval only from 6 am India time on its own date (asked by the owner) | #184 |
