@@ -22,6 +22,7 @@
       [T('Anticipatory bail rejected by the High Court','हाईकोर्ट से अग्रिम जमानत खारिज'),'anticipatory-bail-rejected-patna-high-court-supreme-court-slp'],
       [T('Warrant, ishtehar or kurki issued','वारंट, इश्तेहार या कुर्की जारी'),'warrant-ishtehar-kurki-proclamation-patna-high-court'],
       [T('Already arrested, bail needed','गिरफ्तार हो चुके हैं, जमानत चाहिए'),'bail-rejected-sessions-court-patna-high-court'],
+      [T('Bail granted, but surety or conditions too hard','जमानत मिली, पर जमानतदार या शर्तें भारी हैं'),'bail-granted-surety-conditions-too-hard-bihar'],
       [T('Bail rejected by the High Court too','हाईकोर्ट से भी जमानत खारिज'),'bail-rejected-by-patna-high-court-what-next'],
       [T('In jail, chargesheet not filed in 60/90 days','जेल में हैं, 60/90 दिन में चार्जशीट नहीं आई'),'default-bail-chargesheet-not-filed-60-90-days-bnss'],
       [T('The FIR or complaint is false / baseless','FIR या परिवाद झूठा / बेबुनियाद है'),'fir-quashing-section-528-bnss-patna-high-court'],
