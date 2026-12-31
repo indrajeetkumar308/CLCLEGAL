@@ -68,7 +68,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
-| 2026-12-31 | Claude | Added a39 government employee transfer order article (EN+HI), dated 1 Jan 2027; owner to verify the points in the PR | PRNUM |
+| 2026-12-31 | Claude | Added a39 government employee transfer order article (EN+HI), dated 1 Jan 2027; owner to verify the points in the PR | #189 |
 | 2026-12-30 | Claude | Added a38 quashing after the charge sheet article (EN+HI), dated 31 Dec 2026; owner to verify the points in the PR | #188 |
 | 2026-12-29 | Claude | Added a37 bail granted but surety / conditions too hard article (EN+HI), dated 30 Dec 2026; owner to verify the points in the PR | #186 |
 | 2026-12-29 | Claude | New and changed pages are sent to Bing and other IndexNow search engines by themselves once live: `scripts/tell-search-engines.mjs`, `.github/workflows/tell-search-engines.yml` and the public key file (`<key>.txt`) in the root, which must stay. It compares `sitemap.xml` with the last run, so keep `lastmod` right. Google does not use IndexNow. No page changed | this PR |
