@@ -25,6 +25,7 @@
       [T('Bail granted, but surety or conditions too hard','जमानत मिली, पर जमानतदार या शर्तें भारी हैं'),'bail-granted-surety-conditions-too-hard-bihar'],
       [T('Bail rejected by the High Court too','हाईकोर्ट से भी जमानत खारिज'),'bail-rejected-by-patna-high-court-what-next'],
       [T('In jail, chargesheet not filed in 60/90 days','जेल में हैं, 60/90 दिन में चार्जशीट नहीं आई'),'default-bail-chargesheet-not-filed-60-90-days-bnss'],
+      [T('The police have already filed the charge sheet','पुलिस चार्जशीट दाख़िल कर चुकी है'),'fir-quashing-after-charge-sheet-patna-high-court'],
       [T('The FIR or complaint is false / baseless','FIR या परिवाद झूठा / बेबुनियाद है'),'fir-quashing-section-528-bnss-patna-high-court'],
       [T('498A case, and we have settled','498A का मामला, समझौता हो गया है'),'498a-compromise-quashing-patna-high-court'],
       [T('Police are not registering my FIR','पुलिस मेरी FIR दर्ज नहीं कर रही'),'police-not-registering-fir-bihar'],
