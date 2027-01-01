@@ -41,6 +41,7 @@
       [T('Parent died in government job: compassionate appointment','सरकारी नौकरी में माता-पिता की मृत्यु: अनुकंपा नियुक्ति'),'compassionate-appointment-bihar-patna-high-court'],
       [T('Retired: pension or gratuity withheld','रिटायर: पेंशन या ग्रेच्युटी रुकी'),'pension-gratuity-withheld-after-retirement-rule-43b-bihar'],
       [T('Recruitment exam / result / selection problem','भर्ती परीक्षा / रिज़ल्ट / चयन में दिक्कत'),'recruitment-exam-result-writ-patna-high-court'],
+      [T('Transferred to another place','दूसरी जगह तबादला कर दिया गया'),'government-employee-transfer-order-writ-patna-high-court'],
       [T('Suspended or dismissed','निलंबित या बर्खास्त'),'suspended-dismissed-government-job-writ-patna-high-court'],
       [T('Salary or pension stopped','वेतन या पेंशन रुकी'),'salary-pension-stopped-writ-patna-high-court'],
       [T('Won in High Court, but the order is not followed','हाईकोर्ट में जीते, पर आदेश नहीं माना जा रहा'),'contempt-petition-court-order-not-followed-patna-high-court'],
