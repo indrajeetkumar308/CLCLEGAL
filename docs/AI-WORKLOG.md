@@ -68,6 +68,7 @@ If a task touches the other AI's area, list it under "In progress" first and kee
 
 | Date | AI | Task | PR / commit |
 |---|---|---|---|
+| 2027-01-03 | Claude | Added a41 civil special leave petition article (EN+HI), dated 4 January 2027; owner to verify the points in the PR | #193 |
 | 2027-01-02 | Claude | Corrected the refund section, one FAQ and the RBI source link in the cyber fraud guide (EN+HI) for the RBI Directions of 24 June 2026, in force from 1 Jan 2027; sitemap lastmod. Owner to verify the points in the PR | this PR |
 | 2027-01-01 | Claude | Added a40 transfer of a criminal case article (EN+HI), dated 2 Jan 2027; owner to verify the points in the PR | #190 |
 | 2026-12-31 | Claude | Added a39 government employee transfer order article (EN+HI), dated 1 Jan 2027; owner to verify the points in the PR | #189 |
