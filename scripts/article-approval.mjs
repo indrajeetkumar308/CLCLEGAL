@@ -50,13 +50,12 @@ async function waiting() {
 }
 const isLive = async (...files) => (await Promise.all(files.filter(Boolean).map((f) => fetch(`${SITE}${f.replace("index.html", "")}?check=${Date.now()}`, { method: "HEAD" }).then((r) => r.ok, () => false)))).every(Boolean);
 
+/** How long it is until 6 am in India, seen from midnight to 6 am there; 0 at any other time. */
+export const until6am = (t = Date.now()) => { const day = 86400e3, left = (((30 * 60e3 + 2e3 - t) % day) + day) % day; return left <= 6 * 60 * 60e3 ? left : 0; };
 /** The date in India, where a new day starts at 6 am. */
 export const dayFrom6 = (t = Date.now()) => new Date(t - 30 * 60e3).toISOString().slice(0, 10);
 
 async function run() {
-  // The run just before 6 am in India waits, so the message comes at 6.
-  const now = new Date(), wait = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 30, 2) - now;
-  if (wait > 0 && wait < 20 * 60e3) await sleep(wait);
   // An article shows in the app only from 6 am India time on its own date. "closed" hides an earlier one there; it comes back as waiting on its day.
   const day = dayFrom6(), all = await waiting(), articles = all.filter((a) => a.day <= day), later = all.filter((a) => a.day > day);
   const todo = await app({ articles, done: later.map((a) => ({ number: a.number, state: "closed" })) }), done = [], fresh = [];
@@ -98,7 +97,19 @@ if (process.env.GITHUB_ACTIONS) {
   // GitHub's timer can be hours late. So while today's article waits, this run stays and looks every 2 minutes,
   // hands over to a new run after 5 hours, and stops at 11 pm in India.
   const end = Date.now() + 5 * 60 * 60e3, late = () => new Date(Date.now() + 330 * 60e3).getUTCHours() >= 23;
+  const ask = async () => console.log(`Next run asked for: ${(await gh("/actions/workflows/article-approval.yml/dispatches", { method: "POST", data: { ref: "main" } })).status}`);
+  // GitHub starts a run on most nights, but rarely near 6 am. So a run that starts after midnight in India waits for 6 am
+  // when an article has that day's date. No other computer has to start the morning run.
+  const early = until6am();
+  if (early) {
+    const today = new Date(Date.now() + early).toISOString().slice(0, 10), due = (await waiting().catch(() => sleep(60e3).then(waiting))).some((a) => a.day === today);
+    if (due || early < 20 * 60e3) {
+      console.log(`Waiting ${Math.round(early / 60e3)} minutes for 6 am`);
+      await sleep(Math.min(early, end - Date.now()));
+      if (until6am()) { await ask(); process.exit(0); }
+    }
+  }
   let left = await runTwice();
   while (left > 0 && Date.now() < end && !late()) { await sleep(120e3); left = await runTwice(); }
-  if (left > 0 && !late()) console.log(`Next run asked for: ${(await gh("/actions/workflows/article-approval.yml/dispatches", { method: "POST", data: { ref: "main" } })).status}`);
+  if (left > 0 && !late()) await ask();
 }
